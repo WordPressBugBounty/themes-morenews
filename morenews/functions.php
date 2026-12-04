@@ -165,14 +165,16 @@ add_action('after_setup_theme', 'morenews_content_width', 0);
 /**
  * Check whether Google Fonts are enabled.
  */
-function morenews_is_google_fonts_enabled() {
+function morenews_is_google_fonts_enabled()
+{
   return morenews_get_option('global_font_family_type') === 'google';
 }
 
 /**
  * Filter allowed font variants.
  */
-function morenews_filter_font_variants($font) {
+function morenews_filter_font_variants($font)
+{
   if (strpos($font, ':') === false) {
     return $font;
   }
@@ -190,7 +192,8 @@ function morenews_filter_font_variants($font) {
 /**
  * Build a single Google Fonts URL.
  */
-function morenews_get_fonts_url() {
+function morenews_get_fonts_url()
+{
   static $cached_url = null;
   if ($cached_url !== null) {
     return $cached_url;
@@ -235,7 +238,8 @@ function morenews_get_fonts_url() {
 /**
  * Add preconnect for Google Fonts domains (DNS + TLS warmup).
  */
-function morenews_add_preconnect_links($urls, $relation_type) {
+function morenews_add_preconnect_links($urls, $relation_type)
+{
   if ('preconnect' === $relation_type && morenews_is_google_fonts_enabled()) {
     $fonts_url = morenews_get_fonts_url();
     if (!empty($fonts_url)) {
@@ -250,7 +254,8 @@ add_filter('wp_resource_hints', 'morenews_add_preconnect_links', 10, 2);
 /**
  * Preload Google or Local font stylesheets.
  */
-function morenews_preload_fonts($urls, $relation_type) {
+function morenews_preload_fonts($urls, $relation_type)
+{
   if ($relation_type !== 'preload' || !morenews_is_google_fonts_enabled()) {
     return $urls;
   }
@@ -296,7 +301,7 @@ function morenews_preload_fonts($urls, $relation_type) {
 }
 add_filter('wp_resource_hints', 'morenews_preload_fonts', 10, 2);
 
-add_action('wp_head', function() {
+add_action('wp_head', function () {
   if (morenews_is_google_fonts_enabled()) {
     $fonts_url = morenews_get_fonts_url();
     if ($fonts_url) {
@@ -309,7 +314,8 @@ add_action('wp_head', function() {
 /**
  * Enqueue Google or local fonts for frontend.
  */
-function morenews_enqueue_fonts() {
+function morenews_enqueue_fonts()
+{
   if (!morenews_is_google_fonts_enabled()) {
     return; // System fonts: skip all
   }
@@ -346,37 +352,38 @@ add_action('wp_enqueue_scripts', 'morenews_enqueue_fonts', 1);
 /**
  * Enqueue local editor fonts properly for block editor (no iframe warning)
  */
-function morenews_enqueue_block_editor_fonts() {
+function morenews_enqueue_block_editor_fonts()
+{
   // Only load for block editor.
   $screen = function_exists('get_current_screen') ? get_current_screen() : null;
-  if ( ! $screen || ! method_exists( $screen, 'is_block_editor' ) || ! $screen->is_block_editor() ) {
-      return;
+  if (! $screen || ! method_exists($screen, 'is_block_editor') || ! $screen->is_block_editor()) {
+    return;
   }
 
   $global_font_type = morenews_get_option('global_font_family_type');
-  $primary_font     = strtolower( trim( morenews_get_option('primary_font') ) );
+  $primary_font     = strtolower(trim(morenews_get_option('primary_font')));
   $font_stack       = "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', sans-serif";
   $font_family      = $font_stack;
   $css_file_url     = '';
 
   // Detect locally available fonts.
-  if ( $global_font_type === 'google' && ! empty( $primary_font ) ) {
-      if ( strpos( $primary_font, 'oswald' ) !== false ) {
-          $font_family  = "'Oswald', {$font_stack}";
-          $css_file_url = get_template_directory_uri() . '/assets/fonts/css/oswald.css';
-      } elseif ( strpos( $primary_font, 'open sans' ) !== false || strpos( $primary_font, 'open+sans' ) !== false ) {
-          $font_family  = "'Open Sans', {$font_stack}";
-          $css_file_url = get_template_directory_uri() . '/assets/fonts/css/open-sans.css';
-      }
+  if ($global_font_type === 'google' && ! empty($primary_font)) {
+    if (strpos($primary_font, 'oswald') !== false) {
+      $font_family  = "'Oswald', {$font_stack}";
+      $css_file_url = get_template_directory_uri() . '/assets/fonts/css/oswald.css';
+    } elseif (strpos($primary_font, 'open sans') !== false || strpos($primary_font, 'open+sans') !== false) {
+      $font_family  = "'Open Sans', {$font_stack}";
+      $css_file_url = get_template_directory_uri() . '/assets/fonts/css/open-sans.css';
+    }
   }
 
   // Enqueue local CSS file if found.
-  if ( $css_file_url ) {
-      wp_enqueue_style( 'morenews-editor-font', $css_file_url, array(), null );
+  if ($css_file_url) {
+    wp_enqueue_style('morenews-editor-font', $css_file_url, array(), null);
   } else {
-      // Create an empty handle so inline CSS attaches safely.
-      wp_register_style( 'morenews-editor-font', false );
-      wp_enqueue_style( 'morenews-editor-font' );
+    // Create an empty handle so inline CSS attaches safely.
+    wp_register_style('morenews-editor-font', false);
+    wp_enqueue_style('morenews-editor-font');
   }
 
   // Add inline font-family styling.
@@ -406,9 +413,9 @@ function morenews_enqueue_block_editor_fonts() {
     text-decoration: none;
 }
   ";
-  wp_add_inline_style( 'morenews-editor-font', $inline_css );
+  wp_add_inline_style('morenews-editor-font', $inline_css);
 }
-add_action( 'enqueue_block_assets', 'morenews_enqueue_block_editor_fonts' );
+add_action('enqueue_block_editor_assets', 'morenews_enqueue_block_editor_fonts');
 
 
 

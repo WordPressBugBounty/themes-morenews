@@ -4,7 +4,7 @@ Theme URI: https://afthemes.com/products/morenews/
 Author: AF themes
 Author URI: https://www.afthemes.com/
 Description: MoreNews is a dynamic, ultra-fast, and highly versatile WordPress theme built not only for News, Magazines, and Blogs but also for Business, eCommerce, and any kind of Website thanks to its new HEADER & FOOTER BUILDER that works seamlessly with the Block Editor, GUTENBERG, ELEMENTOR, Brizy, Divi, and other popular Page Builders, giving you complete drag-and-drop freedom to design unique layouts without touching code. With 100+ ready-to-import Starter Sites, 30+ Custom Widgets, Advanced Block Patterns, Flexible Banner and Layout Options, AMP support, and full WOOCOMMERCE integration, MoreNews makes it easy to launch anything from a simple Blog to a professional Online Store or a complex Content Hub in minutes. It is fully optimized for SEO, CORE WEB VITALS, Speed, and Responsive Design, ensuring excellent performance on all devices, and is built with WCAG Accessibility, GDPR Compliance, and clean, Lightweight Code for long-term reliability. Multilingual and RTL Ready, with Demo Content available in multiple languages including English, Spanish, German, French, Japanese, Chinese, and Arabic, MoreNews is a future-proof theme designed for creators who value Style, Scalability, and a smooth User Experience across the globe. Explore all features at https://afthemes.com/products/morenews.
-Version: 4.4.6
+Version: 4.5.0
 Requires at least: 4.0
 Requires PHP: 5.0
 Tested up to: 7.1
@@ -646,23 +646,11 @@ body.aft-dark-mode #af-preloader {background-color: rgba(33, 32, 27,.02);}
     .main-navigation .menu > ul > li:first-child > ul {
         left: 0;
     }
-    .main-navigation .menu > ul > li:nth-child(7n + 13) > ul ,
-    .main-navigation .menu > ul > li:nth-child(7n + 12) > ul ,
-	.main-navigation .menu > ul > li:nth-child(7n + 11) > ul ,
-    .main-navigation .menu > ul > li:nth-child(7n + 10) > ul ,
-    .main-navigation .menu > ul > li:nth-child(7n + 9) > ul ,
-    .main-navigation .menu > ul > li:nth-child(7n + 8) > ul ,
-    .main-navigation .menu > ul > li:nth-child(7n + 7) > ul {
+    .main-navigation .menu > ul > li:nth-child(n + 9) > ul {
         left: unset;
         right: 15px;
     }
-    .main-navigation .menu > ul > li:nth-child(7n + 13):last-child > ul ,
-    .main-navigation .menu > ul > li:nth-child(7n + 12):last-child > ul ,
-    .main-navigation .menu > ul > li:nth-child(7n + 11):last-child > ul ,
-    .main-navigation .menu > ul > li:nth-child(7n + 10):last-child > ul ,
-    .main-navigation .menu > ul > li:nth-child(7n + 9):last-child > ul ,
-    .main-navigation .menu > ul > li:nth-child(7n + 8):last-child > ul ,
-    .main-navigation .menu > ul > li:nth-child(7n + 7):last-child > ul {
+    .main-navigation .menu > ul > li:nth-child(n + 9):last-child > ul {
         right: 0;
     }
     .main-navigation .menu > ul > li:focus-within > ul ,
@@ -676,13 +664,7 @@ body.aft-dark-mode #af-preloader {background-color: rgba(33, 32, 27,.02);}
         background-color: #fff;
         display: none;
     }
-    .main-navigation .menu > ul > li:nth-child(7n + 13) > ul ul,
-    .main-navigation .menu > ul > li:nth-child(7n + 12) > ul ul,
-	.main-navigation .menu > ul > li:nth-child(7n + 11) > ul ul,
-    .main-navigation .menu > ul > li:nth-child(7n + 10) > ul ul,
-    .main-navigation .menu > ul > li:nth-child(7n + 9) > ul ul,
-    .main-navigation .menu > ul > li:nth-child(7n + 8) > ul ul,
-    .main-navigation .menu > ul > li:nth-child(7n + 7) > ul ul{
+    .main-navigation .menu > ul > li:nth-child(n + 9) > ul ul{
         left: unset;
         right: 100%;
     }
@@ -693,13 +675,7 @@ body.aft-dark-mode #af-preloader {background-color: rgba(33, 32, 27,.02);}
         padding-right: 5px;
         float: right;
     }
-    .main-navigation .menu > ul > li:nth-child(7n + 13) > ul li a:before,
-    .main-navigation .menu > ul > li:nth-child(7n + 12) > ul li a:before,
-    .main-navigation .menu > ul > li:nth-child(7n + 11) > ul li a:before,
-    .main-navigation .menu > ul > li:nth-child(7n + 10) > ul li a:before,
-    .main-navigation .menu > ul > li:nth-child(7n + 9) > ul li a:before,
-    .main-navigation .menu > ul > li:nth-child(7n + 8) > ul li a:before,
-    .main-navigation .menu > ul > li:nth-child(7n + 7) > ul li a:before{
+    .main-navigation .menu > ul > li:nth-child(n + 9) > ul li a:before{
         transform: rotate(180deg);
         position: absolute;
         right: 15px;
@@ -4578,7 +4554,6 @@ body.aft-dark-mode .entry-content form.mc4wp-form input[type=email] {
 --------------------------------------------------------------*/
 /*single page default-----*/
 div.comments-area {padding: 20px;margin-bottom: 20px;}
-.single h3.awpa-title {margin: 0;}
 .single p:empty:before {display: none;}
 .header-title-wrapper{margin:0;padding-bottom: 0;}
 h1.page-title{margin-top: 0;margin-bottom: 20px;}
@@ -5835,7 +5810,8 @@ footer.site-footer .primary-footer{
     width: 100%;
     background-color: rgba(0,0,0,0.15);
 }
-body:is(.aft-default-mode,.aft-dark-mode) .site-footer p:not(.site-title) a {
+body:is(.aft-default-mode,.aft-dark-mode) .site-footer p:not(.site-title) a,
+body:is(.aft-default-mode,.aft-dark-mode) .site-footer p:not(.site-title) a:hover {
     color: #fff;
 }
 footer .secondary-footer a {color: #fff;}
